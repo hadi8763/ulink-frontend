@@ -1,0 +1,197 @@
+﻿
+:root{
+  --bg: #ffffff;
+  --text: #0b1220;
+  --muted: #5f6672;
+
+  /* brand */
+  --ulink-teal: #33c0c5;
+  --ulink-orange: #ff7a2e;
+
+  /* vertical spot for login logo */
+  --spot-y: 220px;
+}
+
+*{ box-sizing: border-box }
+html, body, #root{ height: 100% }
+
+/* ================= Page background ================= */
+body{
+  margin: 0;
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 600px at 15% 0%, rgba(51,192,197,.10), transparent 55%),
+    radial-gradient(900px 600px at 85% 0%, rgba(255,122,46,.10), transparent 55%),
+    radial-gradient(1200px 800px at 50% 110%, rgba(0,0,0,.04), transparent 60%);
+  background-attachment: fixed, fixed, fixed;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
+}
+
+/* soft spotlight for centered login logo */
+body::before{
+  content:"";
+  position: fixed; inset: 0;
+  background: radial-gradient(360px 260px at 50% var(--spot-y), rgba(17,24,39,.06), rgba(17,24,39,0) 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* faint micro-texture to avoid banding */
+body::after{
+  content:"";
+  position: fixed; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.015) 0 1px, transparent 1px 2px);
+  opacity: .5; mix-blend-mode: multiply; pointer-events: none; z-index: 0;
+}
+
+a{ color: inherit; text-decoration: none }
+
+/* ================= UI primitives ================= */
+.button{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.75rem 1rem; border-radius:12px; border:1px solid transparent;
+  font-weight:600; cursor:pointer; transition:transform .06s ease, opacity .15s ease, box-shadow .15s ease;
+}
+.button:active{ transform: translateY(1px) }
+.button.primary{
+  background: linear-gradient(135deg, var(--ulink-teal), var(--ulink-orange));
+  color:#fff; border-color: rgba(0,0,0,.06);
+  box-shadow: 0 6px 16px rgba(17,24,39,.08);
+}
+.button.primary:hover{ opacity:.95 }
+.button.ghost{
+  background:#fff; color:var(--text); border-color:#d6dbe3;
+}
+.button.ghost:hover{ background:#f9fbff }
+
+.input{
+  width:100%; background:#f7f9fc; color:var(--text);
+  border:1px solid #d6dbe3; border-radius:12px; padding:.75rem .9rem; outline:none;
+}
+.input:focus{
+  border-color:#9fdde0; box-shadow:0 0 0 4px rgba(51,192,197,.18);
+}
+
+/* ================= Login card ================= */
+.card{
+  width:100%; max-width:420px; background:#fff;
+  border:1px solid #e6eaf1; border-radius:18px; padding:1.25rem;
+  box-shadow: 0 18px 50px rgba(16,24,40,.08), 0 2px 8px rgba(16,24,40,.06);
+  position: relative; z-index: 1;
+}
+.stack{ display:grid; gap:.75rem }
+.center-screen{ min-height:100%; display:grid; place-items:center; padding:24px }
+
+/* circular brand ring; keep ring, hide inner logo image */
+.logo-ring{
+  width:112px; height:112px; display:grid; place-items:center; margin:0 auto;
+  background:
+    radial-gradient(closest-side, #f3f7fb 62%, transparent 76%),
+    conic-gradient(from 215deg, var(--ulink-teal), var(--ulink-orange));
+  border-radius:50%;
+  box-shadow: 0 10px 28px rgba(16,24,40,.12), 0 0 0 1px rgba(0,0,0,.04) inset;
+}
+.logo-ring img{
+  /* Hide the centered logo, keep the decorative ring visible */
+  display:none;
+}
+
+/* headings */
+.form-title{ margin:.75rem 0 .25rem; text-align:center; font-weight:800; font-size:1.35rem; letter-spacing:.2px }
+.form-sub{ text-align:center; color:var(--muted); margin-bottom:.5rem }
+.row{ display:flex; gap:.6rem; justify-content:space-between; align-items:center; flex-wrap: wrap }
+.hr{ height:1px; background:linear-gradient(90deg, transparent, #e4e7ee, transparent); margin:.75rem 0 }
+
+/* ================= Dashboard bits ================= */
+.header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 16px; border-bottom:1px solid #e6eaf1; background: rgba(255,255,255,.85);
+  backdrop-filter: blur(6px);
+}
+.header img{ height:28px }
+.wrap{ max-width:960px; margin:0 auto; padding:1rem }
+.card-lite{
+  background:#fff; border:1px solid #e6eaf1; border-radius:16px; padding:1rem;
+  box-shadow:0 6px 18px rgba(16,24,40,.06);
+}
+
+/* ================= Assistant Console ================= */
+.console{
+  height:100vh;
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  gap:0;
+}
+.side{
+  border-right:1px solid #e6eaf1;
+  padding:16px;
+  background: linear-gradient(180deg, rgba(51,192,197,.06), transparent 40%), #fff;
+}
+.side-title{ font-weight:800; margin-bottom:10px }
+.side-list{ display:flex; flex-direction:column; gap:10px; max-height: calc(100vh - 56px); overflow:auto; padding-right:4px }
+
+.assistant-card{
+  text-align:left;
+  background:#fff;
+  border:1px solid #e6eaf1;
+  border-radius:14px;
+  padding:10px 12px;
+  cursor:pointer;
+}
+.assistant-card:hover:enabled{ border-color:#d6dbe3; background:#f9fbff }
+.assistant-card:disabled{ opacity:.6; cursor:not-allowed }
+.assistant-card.active{ outline:2px solid rgba(51,192,197,.35); border-color: rgba(51,192,197,.35); background:#f3fbfc }
+.assistant-name{ font-weight:700; margin-bottom:4px }
+.assistant-desc{ color:#5f6672; font-size:12px; }
+.pill{
+  float:right; font-size:11px; padding:2px 8px; border-radius:999px;
+  background:#eef1f6; border:1px solid #e0e6ef; color:#6a7180;
+}
+.pill.ok{ background:#e7fbf9; border-color:#c9efe9; color:#14897f; }
+
+.main{ display:flex; flex-direction:column; background:#fff; }
+.main-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:10px 14px; border-bottom:1px solid #e6eaf1; background: rgba(255,255,255,.85); backdrop-filter: blur(6px);
+}
+.main-header img{ height:28px; margin-right:8px }
+.mh-left strong{ font-size:16px }
+
+.chat-scroll{
+  flex:1; overflow:auto; padding:18px;
+  background:
+    radial-gradient(1000px 700px at 10% 0%, rgba(51,192,197,.10), transparent 70%),
+    radial-gradient(1000px 700px at 100% 0%, rgba(255,122,46,.10), transparent 70%),
+    radial-gradient(600px 400px at 40% 35%, rgba(17,24,39,.06), transparent 60%);
+}
+
+.bubble{
+  max-width:min(700px, 80%);
+  border-radius:14px; padding:10px 12px; margin:10px 0;
+  border:1px solid #e6eaf1; background:#fff; box-shadow: 0 2px 12px rgba(16,24,40,.04);
+}
+.bubble.assistant{ background:#f3f5f9; }
+.bubble.user{ margin-left:auto; background:#e8fbf9; border-color:#bff0ea }
+.bubble p{ margin:4px 0; white-space: pre-wrap; }
+
+.composer{
+  display:flex; gap:10px; padding:12px; border-top:1px solid #e6eaf1; background:#fff;
+}
+
+/* ================= Scoped overrides ================= */
+/* Make ONLY the login page primary button solid orange */
+.center-screen .card .button.primary{
+  background: var(--ulink-orange) !important;
+  border-color: rgba(0,0,0,.06);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 122, 46, .28);
+}
+.center-screen .card .button.primary:hover{ filter: brightness(0.97); }
+
+/* ================= Responsive ================= */
+@media (max-width: 920px){
+  .console{ grid-template-columns: 1fr; }
+  .side{ position: sticky; top:0; z-index: 2 }
+}
